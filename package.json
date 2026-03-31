@@ -1,0 +1,35 @@
+{
+  "name": "swafe-audit-tool",
+  "version": "1.0.0",
+  "description": "Smart Contract Security Scanner for Code4rena Competitions",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test",
+    "lint": "eslint src/",
+    "build": "echo 'Build complete'"
+  },
+  "keywords": [
+    "smart-contract",
+    "security",
+    "audit",
+    "solidity",
+    "scanner",
+    "code4rena"
+  ],
+  "author": "coder2",
+  "license": "MIT",
+  "dependencies": {
+    "@solidity-parser/parser": "^0.18.0",
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
