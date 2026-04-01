@@ -1,129 +1,166 @@
-# Swafe Audit Tool
+# SWAFE Audit Tool
 
-🔒 **Smart Contract Security Scanner for Code4rena Competitions**
+Professional security audit and compliance management platform for modern businesses.
 
-A powerful vulnerability detection tool designed for smart contract auditing competitions like Code4rena.
+![Status](https://img.shields.io/badge/status-production-green)
+![License](https://img.shields.io/badge/license-MIT-blue)
+![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
 
 ## Features
 
-- **11 Vulnerability Detectors**: Comprehensive coverage of common smart contract vulnerabilities
-- **AST-Based Analysis**: Uses Solidity parser for accurate code analysis
-- **Security Score**: 0-100 scoring system based on findings severity
-- **REST API**: Easy integration with CI/CD pipelines
-- **Batch Scanning**: Analyze multiple contracts simultaneously
+- 🔒 **Security Audits** - Comprehensive security assessments with detailed findings
+- 📊 **Finding Management** - Track and remediate security findings from discovery to resolution
+- 📈 **Analytics & Reports** - Real-time dashboards and compliance reports
+- 🛡️ **Compliance Ready** - Built-in frameworks for SOC 2, GDPR, HIPAA, and ISO 27001
+- 🌓 **Dark Mode** - Full dark mode support for comfortable viewing
+- 📱 **Responsive** - Mobile-first design that works on all devices
 
-## Vulnerability Detectors
+## Tech Stack
 
-| Detector | Severity | Description |
-|----------|----------|-------------|
-| Reentrancy | High | Detects external calls before state changes |
-| Access Control | High | Finds missing authorization checks |
-| Arithmetic | Medium | Identifies overflow/underflow risks |
-| Unchecked Calls | Medium | Detects low-level calls without validation |
-| Timestamp | Low | Flags block.timestamp dependencies |
-| Delegatecall | High | Finds unsafe delegatecall usage |
-| Selfdestruct | High | Detects unprotected selfdestruct |
-| Storage Collision | Medium | Finds proxy storage collision risks |
-| Oracle Manipulation | High | Detects price oracle vulnerabilities |
-| Flash Loan | Medium | Identifies flash loan attack vectors |
-| DoS | Medium | Finds gas exhaustion vulnerabilities |
+- **Framework:** Next.js 14 (App Router)
+- **Language:** TypeScript
+- **Styling:** TailwindCSS
+- **Testing:** Vitest
+- **Fonts:** Poppins (headings), Open Sans (body)
 
-## Quick Start
+## Getting Started
 
+### Prerequisites
+
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
 ```bash
-# Install dependencies
+git clone https://github.com/JE4NVRG/swafe-audit-tool.git
+cd swafe-audit-tool
+```
+
+2. Install dependencies:
+```bash
 npm install
+```
 
-# Run tests
+3. Copy environment variables:
+```bash
+cp .env.example .env.local
+```
+
+4. Run the development server:
+```bash
+npm run dev
+```
+
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm start` - Start production server
+- `npm test` - Run tests
+- `npm run lint` - Run ESLint
+
+## Project Structure
+
+```
+swafe-audit-tool/
+├── src/
+│   ├── app/              # Next.js App Router pages
+│   │   ├── page.tsx      # Home page
+│   │   ├── audits/       # Audits management
+│   │   ├── findings/     # Findings management
+│   │   ├── reports/      # Reports and analytics
+│   │   └── layout.tsx    # Root layout
+│   ├── components/       # Reusable React components
+│   │   ├── Badge.tsx     # Status/priority badges
+│   │   ├── Button.tsx    # Button variants
+│   │   ├── Card.tsx      # Card components
+│   │   ├── Header.tsx    # Navigation header
+│   │   └── ThemeProvider.tsx  # Dark mode context
+│   ├── lib/              # Utilities and data
+│   │   ├── utils.ts      # Helper functions
+│   │   └── seed-data.ts  # Sample data
+│   └── types/            # TypeScript types
+│       └── index.ts      # Type definitions
+├── __tests__/            # Test files
+├── tailwind.config.ts    # Tailwind configuration
+├── tsconfig.json         # TypeScript config
+└── package.json
+```
+
+## Design System
+
+### Colors
+
+Based on UI/UX Pro Max skill - SaaS B2B Professional theme:
+
+- **Primary:** Navy Blue (#0F172A - #0369A1)
+- **Secondary:** Slate Grey (#334155 - #F1F5F9)
+- **Success:** Green (#22C55E)
+- **Warning:** Yellow/Orange (#F59E0B)
+- **Error:** Red (#EF4444)
+
+### Typography
+
+- **Headings:** Poppins (Google Fonts)
+- **Body:** Open Sans (Google Fonts)
+- **Scale:** 12, 14, 16, 18, 24, 32, 48px
+
+### Components
+
+All components follow the design system guidelines:
+
+- Consistent spacing (4px base unit)
+- Rounded corners (8-16px)
+- Subtle shadows for depth
+- Hover and focus states
+- Dark mode support
+
+## Testing
+
+Run the test suite:
+
+```bash
 npm test
-
-# Start server
-npm start
 ```
 
-## API Usage
+The project includes:
 
-### Scan Single Contract
-
-```bash
-curl -X POST http://localhost:3000/scan \
-  -H "Content-Type: application/json" \
-  -d '{
-    "code": "pragma solidity ^0.8.0; contract Test { ... }",
-    "filename": "Test.sol"
-  }'
-```
-
-### Scan Multiple Contracts
-
-```bash
-curl -X POST http://localhost:3000/scan/batch \
-  -H "Content-Type: application/json" \
-  -d '{
-    "contracts": [
-      { "code": "...", "filename": "Contract1.sol" },
-      { "code": "...", "filename": "Contract2.sol" }
-    ]
-  }'
-```
-
-### Response Format
-
-```json
-{
-  "error": false,
-  "filename": "Test.sol",
-  "findings": [
-    {
-      "detectorId": "reentrancy",
-      "detectorName": "Reentrancy",
-      "detectorSeverity": "high",
-      "line": 42,
-      "message": "External call before state change",
-      "recommendation": "Use Checks-Effects-Interactions pattern"
-    }
-  ],
-  "summary": {
-    "total": 1,
-    "critical": 0,
-    "high": 1,
-    "medium": 0,
-    "low": 0,
-    "info": 0,
-    "securityScore": 80
-  }
-}
-```
-
-## Security Score Calculation
-
-- **Critical**: -40 points
-- **High**: -20 points
-- **Medium**: -10 points
-- **Low**: -5 points
-- **Info**: -1 point
-
-Minimum score: 0, Maximum: 100
+- Unit tests for utility functions
+- Integration tests for data operations
+- Component tests for UI elements
 
 ## Deployment
 
-### Vercel
+### Vercel (Recommended)
+
+1. Push to GitHub
+2. Import project in Vercel
+3. Deploy automatically on push
+
+### Environment Variables
 
 ```bash
-# Install Vercel CLI
-npm i -g vercel
-
-# Deploy
-vercel --prod
-```
-
-### Docker
-
-```bash
-docker build -t swafe-audit-tool .
-docker run -p 3000:3000 swafe-audit-tool
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_key
 ```
 
 ## License
 
-MIT
+MIT License - see [LICENSE](LICENSE) for details.
+
+## Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## Support
+
+For support, email support@swafe.com or open an issue in the repository.

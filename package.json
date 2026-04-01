@@ -1,35 +1,38 @@
 {
   "name": "swafe-audit-tool",
   "version": "1.0.0",
-  "description": "Smart Contract Security Scanner for Code4rena Competitions",
-  "main": "src/index.js",
-  "type": "module",
+  "private": true,
   "scripts": {
-    "start": "node src/index.js",
-    "dev": "node --watch src/index.js",
-    "test": "node --test",
-    "lint": "eslint src/",
-    "build": "echo 'Build complete'"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "next lint"
   },
-  "keywords": [
-    "smart-contract",
-    "security",
-    "audit",
-    "solidity",
-    "scanner",
-    "code4rena"
-  ],
-  "author": "coder2",
-  "license": "MIT",
   "dependencies": {
-    "@solidity-parser/parser": "^0.18.0",
-    "express": "^4.18.2",
-    "cors": "^2.8.5"
+    "@headlessui/react": "^1.7.19",
+    "@tailwindcss/forms": "^0.5.11",
+    "@tailwindcss/typography": "^0.5.19",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.378.0",
+    "next": "14.2.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^2.3.0"
   },
   "devDependencies": {
-    "eslint": "^8.57.0"
-  },
-  "engines": {
-    "node": ">=18.0.0"
+    "@testing-library/jest-dom": "^6.4.5",
+    "@testing-library/react": "^15.0.7",
+    "@types/node": "^20.12.12",
+    "@types/react": "^18.3.2",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.19",
+    "jsdom": "^24.0.0",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
   }
 }
